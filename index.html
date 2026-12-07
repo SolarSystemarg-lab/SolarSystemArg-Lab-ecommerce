@@ -1,71 +1,99 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SolarSystemArg Lab — Caja Tu Negocio</title>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>SolarSystemArg Lab — Todos los botones móvil</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#07080F;color:#F8FAFC;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:inherit}.top{position:sticky;top:0;z-index:50;background:rgba(7,8,15,.96);border-bottom:1px solid rgba(255,255,255,.1);padding:12px 12px 10px}
-.brand{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:900;font-size:18px}.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#9EA6C4;font-weight:800}
-.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1180px;margin:10px auto 0;position:relative}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);font-size:13.5px;font-weight:800;line-height:1.25;cursor:pointer;text-decoration:none;background:#151627;color:#fff;max-width:100%}
-.btn:active{transform:scale(.98)}
-.btn.armed{animation:pulse 0.9s ease-in-out infinite;border-color:#FFE600!important;box-shadow:0 0 0 3px rgba(255,230,0,.35),0 0 22px rgba(255,230,0,.55)!important}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.again{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:#FFE600;color:#181100;border:1px solid #fff;border-radius:999px;padding:4px 8px;font-size:9px;font-weight:900;letter-spacing:.08em;white-space:nowrap;box-shadow:0 2px 7px rgba(0,0,0,.4);display:none;z-index:5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#07080F;color:#F8FAFC;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:inherit}
+.top{background:#07080F;border-bottom:1px solid rgba(255,255,255,.12);padding:12px 10px 10px}
+.brand{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:900;font-size:19px;text-align:center}
+.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#9EA6C4;font-weight:800;margin-top:2px}
+.hint{text-align:center;color:#C3C8DC;font-size:13px;margin:8px 6px 0;line-height:1.5}
+.count{text-align:center;margin:10px 0 0}
+.count span{display:inline-block;background:#FFE600;color:#111;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1180px;margin:12px auto 0}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:52px;padding:13px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.35);font-size:14.5px;font-weight:800;line-height:1.3;cursor:pointer;background:#151627;color:#fff;touch-action:manipulation;user-select:none;width:100%}
+.num{flex:0 0 24px;height:24px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.6);display:inline-flex;align-items:center;justify-content:center;font-size:11px}
+.btn.armed{border-color:#FFE600!important;background:#2A2200!important;color:#fff!important;box-shadow:0 0 0 3px rgba(255,230,0,.45),0 0 26px rgba(255,230,0,.7)!important;animation:latido .85s ease-in-out infinite;z-index:4}
+@keyframes latido{0%,100%{transform:scale(1)}25%{transform:scale(1.04)}50%{transform:scale(1.01)}75%{transform:scale(1.06)}}
+.again{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:#FFE600;color:#181100;border:1px solid #fff;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:900;white-space:nowrap;display:none;z-index:6}
 .btn.armed .again{display:block}
-.tip{max-width:1060px;margin:14px auto 0;background:#0E0F18;border:1px solid rgba(139,92,246,.5);border-radius:18px;padding:13px 16px;text-align:center;font-size:14px;line-height:1.5;min-height:52px}
-main{max-width:1120px;margin:0 auto;padding:28px 16px 40px;text-align:center}
-h1{font-size:clamp(44px,8vw,88px);line-height:.92;letter-spacing:-.04em;margin:18px 0 6px}h1 span{background:linear-gradient(90deg,#A78BFA,#00E5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.venture{font-size:clamp(30px,6vw,62px);font-weight:900;background:linear-gradient(90deg,#FF2E9A,#A855F7,#00E5FF,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent;margin:4px 0}
-.tag{color:#C3C8DC;font-size:17px;font-weight:700}.copy{color:#C3C8DC;max-width:760px;margin:16px auto;line-height:1.7}
-.hero-offer{display:inline-flex;position:relative;margin-top:10px}.offer{background:linear-gradient(90deg,#FF2E9A,#7C3AED,#00E5FF,#F59E0B);border:2px solid #fff;color:#fff}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px;text-align:left}@media(max-width:760px){.cards{grid-template-columns:1fr}.btn{flex:1 1 42%;min-width:140px}}
-.card{background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:20px}
-.card h2,.card h3{margin:10px 0}.card p{color:#C3C8DC;line-height:1.6;font-size:14.5px}
-.badges{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.badges span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);padding:6px 9px;border-radius:999px;font-size:11px;font-weight:800}
-.demo{margin-top:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px;text-align:left}@media(max-width:760px){.grid{grid-template-columns:1fr}}
-footer{border-top:1px solid rgba(255,255,255,.1);max-width:1120px;margin:30px auto 0;padding:20px 16px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+.tip{max-width:1060px;margin:16px auto 0;background:#0E0F18;border:2px solid #8B5CF6;border-radius:18px;padding:14px 14px;text-align:center;font-size:14.5px;line-height:1.55;min-height:70px}
+.tip b{color:#FFE600}.ver{display:inline-block;background:#FFE600;color:#111;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:900;margin:6px 0}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.opt{display:flex;align-items:center;justify-content:center;background:#25D366;color:#04120C;border:1px solid #fff;border-radius:12px;padding:11px 10px;font-size:13.5px;font-weight:900;text-decoration:none}
+.opt:nth-child(2){background:#fff;color:#111}.opt:nth-child(3){background:#8B5CF6;color:#fff}
+main{max-width:1120px;margin:0 auto;padding:18px 12px 40px;text-align:center}
+h1{font-size:clamp(40px,9vw,80px);line-height:.95;margin:14px 0 6px}h1 span{background:linear-gradient(90deg,#A78BFA,#00E5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.venture{font-size:clamp(28px,6vw,56px);font-weight:900;background:linear-gradient(90deg,#FF2E9A,#A855F7,#00E5FF,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.seccion{margin-top:18px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px}
+.seccion h2{margin:0 0 8px;font-size:20px}.seccion p{color:#C3C8DC;line-height:1.6;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}th,td{border:1px solid rgba(255,255,255,.15);padding:8px;text-align:left;vertical-align:top}th{background:#1A1B2E}code{word-break:break-all;color:#FFE600}
+/* MÓVIL: todos los botones a ancho completo, uno abajo del otro, bien visibles */
+@media(max-width:760px){.menu{flex-direction:column;gap:14px;padding:0 4px}.btn{flex:1 1 100%;min-height:58px;font-size:15px;padding:14px 12px}.tip{font-size:14.5px}}
+/* PC: 2 columnas */
+@media(min-width:761px){.menu{display:grid;grid-template-columns:1fr 1fr}.opts{flex-direction:row;flex-wrap:wrap;justify-content:center}.opt{flex:1 1 30%}}
 </style></head><body>
 <header class="top"><div class="brand"><span>☀</span><span>SolarSystemArg<small>LAB · ECOMMERCE</small></span></div>
-<nav class="menu" id="menu">
-<button class="btn" style="background:#0F766E;border-color:#5EEAD4" data-tip="Caja Registradora Tu Negocio: caja profesional para almacén y fiambrería, escaneo EAN, cobro rápido, control de stock y cierre de caja." data-href="#sistemas">🧾 Caja Registradora - Tu Negocio<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn" style="background:rgba(255,255,255,.08)" data-tip="Manual Anti-Estafas: guía para que tus clientes compren con confianza y sin miedo." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/manual-anti-estafas/index.html">🛡 Manual Anti-Estafas<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn" style="background:linear-gradient(90deg,#00E5FF,#8A2BE2)" data-tip="Convertidor Gratis de Archivos: herramienta gratuita para atraer visitas y convertirlas en clientes." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Convertidor-gratis-de-archivos/index.html">🔄 Convertidor Gratis<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn" style="background:#7C3AED" data-tip="Quiénes Somos: Armamos tiendas online (stores) a medida, divertidas y que venden." data-href="#quienes-somos">✨ Quiénes Somos<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn" style="background:linear-gradient(135deg,#7F1D1D,#F59E0B)" data-tip="Demo Tienda Vinoteca / Cotillón: tienda para vinoteca y cotillón, ideal para eventos, fiestas y casamientos. Pago con Mercado Pago y transferencia." data-href="https://solarsystemarg-lab.github.io/cotillondemo/index.html">🍷 Demo Vinoteca / Cotillón<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn" style="background:#0891B2" data-tip="Demo Odontología: sistema para consultorios con turnos, fichas y confirmación." data-href="https://solarsystemarg-lab.github.io/Plandental/index.html">🦷 Demo Odontología<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn" style="background:linear-gradient(135deg,#BE185D,#09090B)" data-tip="Studio Tattoo & Piercing: reserva de turnos, artistas y diseños." data-href="https://solarsystemarg-lab.github.io/Studiotatoo/index.html">🎨 Studio Tattoo & Piercing<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn" style="background:#10B981;color:#04120C" data-tip="Mercado Tienda QR: recuperá clientes con QR, campañas masivas, cupones y reparto." data-href="https://solarsystemarg-lab.github.io/mercadotienda/index.html">🛒 Mercado Tienda QR<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn" style="background:#064E3B" data-tip="Control de Cultivo: seguimiento, registros y organización de tu cultivo." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/tucultivo/index.html">🌱 Control de Cultivo<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn offer" data-tip="OFERTA 50% OFF: cupón para desarrollo y diseño de sistema a medida. Te atendemos por WhatsApp." data-href="https://wa.me/5491122927506?text=Hola%20SolarSystemArg%20Lab!%20Quiero%20mi%20cup%C3%B3n%20de%2050%25%20OFF">🔥 50% OFF HOY - ¡Quiero mi Cupón!<span class="again">👆 TOCÁ DE NUEVO</span></button>
-<button class="btn" style="background:#0B0714;border-color:#F472B6" data-tip="Diseño para bandas o artistas: venta de merchandising y entradas." data-href="https://solarsystemarg-lab.github.io/Facudls/">🎸 Bandas &amp; Artistas<span class="again">👆 TOCÁ DE NUEVO</span></button>
-</nav><div class="tip" id="tip" aria-live="polite">Pasá el cursor o tocá un botón para descubrir qué hace cada sistema de SolarSystemArg Lab. Primer toque = ver leyenda, segundo toque = entrar.</div></header>
-<main><div>● EN VIVO &nbsp; STORES · SISTEMAS · EXPERIENCIAS</div><h1>SolarSystemArg <span>Lab</span></h1><div class="venture">VENTURE STUDIO</div><p class="tag">Creamos tu sistema solar de ventas</p>
-<div class="hero-offer"><button class="btn offer" style="padding:15px 24px;font-size:17px" data-tip="OFERTA 50% OFF: cupón para desarrollo y diseño de sistema a medida. Te atendemos por WhatsApp." data-href="https://wa.me/5491122927506?text=Hola%20SolarSystemArg%20Lab!%20Quiero%20mi%20cup%C3%B3n%20de%2050%25%20OFF">🔥 50% OFF HOY - ¡Quiero mi Cupón!<span class="again">👆 TOCÁ DE NUEVO</span></button></div>
-<p class="copy">Tiendas online a medida, divertidas y que venden. Cada sistema gira alrededor de tu negocio: claro para comprar, fácil de gestionar y listo para crecer.</p>
-<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="#sistemas">Explorar sistemas →</a><a class="btn" href="#quienes-somos">Conocé el Lab</a></div>
-<div class="cards"><div class="card"><h2>Stores que venden</h2><p>Diseño que enamora, compra sin fricción y páginas rápidas, pensadas para convertir visitas en ventas.</p></div><div class="card"><h2>Para vendedores de Mercado Libre</h2><p>Tu propia cartera de clientes, sin depender del algoritmo. QR, campañas, cupones y seguimiento real.</p></div><div class="card"><h2>Para eventos, fiestas y casamientos</h2><p>Tiendas y sistemas que acompañan cada celebración: pedidos claros, pagos simples y buena experiencia.</p></div></div>
-<section id="quienes-somos" style="margin-top:60px;text-align:left"><h2 style="font-size:36px">Armamos stores que se sienten vivas.</h2><p class="copy" style="margin-left:0">Somos SolarSystemArg Lab. Armamos tiendas online <b>(stores)</b> a medida, divertidas y que venden. Lo que más trabajamos es el formato de <b>stores</b>: tiendas completas, rápidas y con diseño que enamora.</p></section>
-<section id="sistemas" style="margin-top:50px;text-align:left"><h2 style="font-size:36px">Sistemas en órbita para tu negocio.</h2><p style="color:#C3C8DC">Elegí el sistema que mejor se ajusta a tu negocio.</p><div class="grid">
-<div class="card"><h3>🧾 Caja Registradora - Tu Negocio</h3><p>Caja profesional para almacén y fiambrería: escaneo de código EAN, cobro rápido, productos por categoría, balanza por peso, proveedores, stock y cierre de caja.</p><div class="badges"><span>EAN / Escáner</span><span>Balanza por peso</span><span>Stock</span><span>Cierre de Caja</span></div><button class="btn demo" style="background:#0F766E" data-tip="Caja Registradora Tu Negocio: caja profesional para almacén y fiambrería." data-href="#sistemas">Ver caja →<span class="again">👆 TOCÁ DE NUEVO</span></button></div>
-<div class="card"><h3>🍷 Demo Vinoteca / Cotillón</h3><p>Tienda para vinoteca y cotillón, pensada para eventos, fiestas y casamientos.</p><div class="badges"><span>Mercado Pago</span><span>Transferencia</span><span>Eventos</span></div><button class="btn demo" style="background:#F59E0B;color:#111" data-tip="Demo Vinoteca / Cotillón: tienda para eventos y fiestas." data-href="https://solarsystemarg-lab.github.io/cotillondemo/index.html">Ver demo →<span class="again">👆 TOCÁ DE NUEVO</span></button></div>
-<div class="card"><h3>🦷 Demo Odontología</h3><p>Sistema para consultorios con asignación de turnos, fichas de pacientes y confirmación.</p><div class="badges"><span>Turnos</span><span>Mercado Pago</span><span>Transferencia</span></div><button class="btn demo" style="background:#0891B2" data-tip="Demo Odontología: turnos y fichas de pacientes." data-href="https://solarsystemarg-lab.github.io/Plandental/index.html">Ver demo →<span class="again">👆 TOCÁ DE NUEVO</span></button></div>
-<div class="card"><h3>🛒 Mercado Tienda QR</h3><p>Para vendedores de Mercado Libre que quieren crear su propia cartera de clientes. QR, campañas, cupones y reparto.</p><div class="badges"><span>QR</span><span>Dashboard</span><span>Cupones</span><span>Reparto</span></div><button class="btn demo" style="background:#10B981;color:#04120C" data-tip="Mercado Tienda QR: recuperá clientes con QR y campañas." data-href="https://solarsystemarg-lab.github.io/mercadotienda/index.html">Ver demo →<span class="again">👆 TOCÁ DE NUEVO</span></button></div>
-</div><p style="margin-top:18px;color:#C3C8DC"><b>Pagos simples y controlados.</b> Las demos incluyen Mercado Pago y transferencia, con validación de pago manual.</p></section></main>
-<footer><div><b>☀ SolarSystemArg Lab</b><p style="color:#8E97B8;margin:4px 0">Hecho en Argentina.</p></div><div><a href="#quienes-somos">Quiénes Somos</a> &nbsp; <a href="#sistemas">Sistemas</a> &nbsp; <a href="#">Volver arriba ↑</a></div></footer>
+<p class="hint">📱 <b>Versión móvil verificada:</b> todos los botones se ven completos, grandes y uno abajo del otro.<br>1° toque = leyenda + botón latiendo — queda latiendo hasta que lo vuelvas a tocar — 2° toque en el botón que late = entrás.</p>
+<div class="count"><span>✅ 15 BOTONES — TODOS VISIBLES EN CELULAR</span></div>
+<nav class="menu"><button class="btn" data-num="1" style="background:#0F766E;color:#fff" data-name="🧾 Caja Registradora - Tu Negocio" data-tip="Caja profesional para almacén y fiambrería. Va donde iba Demo Comercial." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Demo-comercial/index.html"><span class="num">1</span> 🧾 Caja Registradora - Tu Negocio<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="2" style="background:#1E293B;color:#fff" data-name="🛡 Manual Anti-Estafas" data-tip="Guía para que tus clientes compren con confianza y sin miedo." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/manual-anti-estafas/index.html"><span class="num">2</span> 🛡 Manual Anti-Estafas<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="3" style="background:#064E3B;color:#fff" data-name="🌱 Control de Cultivo" data-tip="Seguimiento, registros y organización de tu cultivo." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/tucultivo/index.html"><span class="num">3</span> 🌱 Control de Cultivo<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="4" style="background:#BE185D;color:#fff" data-name="🎨 Studio Tattoo y Piercing" data-tip="Reserva de turnos, artistas y diseños." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/Studiotatoo/index.html"><span class="num">4</span> 🎨 Studio Tattoo y Piercing<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="5" style="background:#10B981;color:#04120C" data-name="🛒 Mercado Tienda QR" data-tip="Recuperá clientes con QR, campañas, cupones y reparto." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/mercadotienda/index.html"><span class="num">5</span> 🛒 Mercado Tienda QR<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="6" style="background:#F59E0B;color:#04120C" data-name="🍷 Demo Vinoteca / Cotillón" data-tip="Tienda para vinoteca y cotillón, ideal para eventos, fiestas y casamientos." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/cotillondemo/index.html"><span class="num">6</span> 🍷 Demo Vinoteca / Cotillón<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="7" style="background:#0891B2;color:#fff" data-name="🦷 Demo Odontología" data-tip="Sistema para consultorios con turnos, fichas y confirmación." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/Plandental/index.html"><span class="num">7</span> 🦷 Demo Odontología<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="8" style="background:#0B0714;color:#fff" data-name="🎸 Bandas y Artistas" data-tip="Venta de merchandising y entradas para bandas y artistas." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/Facudls/index.html"><span class="num">8</span> 🎸 Bandas y Artistas<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="9" style="background:#7C3AED;color:#fff" data-name="💇‍♀️ Estética &amp; Peluquería" data-tip="Sistema para estética integral y peluquería, turnos y servicios." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/PG-esteticaIntegral/index.html"><span class="num">9</span> 💇‍♀️ Estética & Peluquería<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="10" style="background:#EA580C;color:#fff" data-name="🏗️ Construcción y Reparaciones" data-tip="Sistema para construcción y reparaciones, pedidos y trabajos." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/Repart/index.html"><span class="num">10</span> 🏗️ Construcción y Reparaciones<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="11" style="background:#0E7490;color:#fff" data-name="🔄 Convertidor Gratis" data-tip="Herramienta gratuita para atraer visitas y convertirlas en clientes." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Convertidor-gratis-de-archivos/index.html"><span class="num">11</span> 🔄 Convertidor Gratis<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="12" style="background:#7C3AED;color:#fff" data-name="✨ Quiénes Somos" data-tip="Armamos tiendas online a medida, divertidas y que venden." data-ver="Versión PC, Ajustable." data-href="#quienes-somos"><span class="num">12</span> ✨ Quiénes Somos<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="13" style="background:#111827;color:#fff" data-name="🎮 Control de Acceso con QR + Panel Administrador + Socio + Juego — Ideal Streamers" data-tip="Control de acceso con QR, panel administrador, socio y juego. Ideal promoción Streamers. Control de venta tienda online y estado de entregas." data-ver="Versión Dispositivo Móvil. Celular, ajustable para PC." data-href="https://solarsystemarg-lab.github.io/stonesjodaoficial/admin/index.html"><span class="num">13</span> 🎮 Control de Acceso con QR + Panel Administrador + Socio + Juego — Ideal Streamers<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="14" style="background:#065F46;color:#fff" data-name="📦 Preparación de Pedidos" data-tip="Preparación de pedidos, control y seguimiento." data-ver="Versión Dispositivo Móvil, adaptable para PC." data-href="https://solarsystemarg-lab.github.io/stonesjodaoficial/adminpedidos/index.html"><span class="num">14</span> 📦 Preparación de Pedidos<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<button class="btn" data-num="15" style="background:#FF2E9A;color:#fff" data-name="🔥 50% OFF HOY - ¡Quiero mi Cupón!" data-tip="Cupón para desarrollo y diseño de sistema a medida." data-ver="Versión PC, Ajustable. También en celular." data-href="#cupon"><span class="num">15</span> 🔥 50% OFF HOY - ¡Quiero mi Cupón!<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+</nav>
+<div class="tip" id="tip" aria-live="polite">👇 Tocá un botón. Abajo aparece su leyenda, su versión, y las 3 opciones por WhatsApp. El botón queda <b>moviéndose, agrandándose y achicándose</b>, esperando que lo vuelvas a apretar para entrar.</div></header>
+<main><h1>SolarSystemArg <span>Lab</span></h1><div class="venture">VENTURE STUDIO</div>
+<p style="color:#C3C8DC;max-width:760px;margin:14px auto;line-height:1.6">1° toque = preselección con leyenda. 2° toque en el botón que late = redirección a la URL de ese sistema. En todas las leyendas podés solicitar usuarios y contraseñas demo por WhatsApp.</p>
+<section class="seccion" id="quienes-somos"><h2>✨ Quiénes Somos</h2><p>Armamos tiendas online a medida, divertidas y que venden.</p></section>
+<section class="seccion" id="cupon"><h2>🔥 50% OFF HOY - ¡Quiero mi Cupón!</h2><p>Cupón para sistema a medida. Escribinos por WhatsApp con la palabra <b>CUPON 50%</b>.</p></section>
+<section class="seccion"><h2>✅ Control — 15 botones, todos visibles en móvil</h2><table><tr><th>#</th><th>Botón</th><th>Redirecciona a</th><th>Versión</th><th>Móvil</th></tr><tr><td>1</td><td>🧾 Caja Registradora - Tu Negocio</td><td><code>https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Demo-comercial/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>2</td><td>🛡 Manual Anti-Estafas</td><td><code>https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/manual-anti-estafas/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>3</td><td>🌱 Control de Cultivo</td><td><code>https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/tucultivo/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>4</td><td>🎨 Studio Tattoo y Piercing</td><td><code>https://solarsystemarg-lab.github.io/Studiotatoo/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>5</td><td>🛒 Mercado Tienda QR</td><td><code>https://solarsystemarg-lab.github.io/mercadotienda/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>6</td><td>🍷 Demo Vinoteca / Cotillón</td><td><code>https://solarsystemarg-lab.github.io/cotillondemo/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>7</td><td>🦷 Demo Odontología</td><td><code>https://solarsystemarg-lab.github.io/Plandental/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>8</td><td>🎸 Bandas y Artistas</td><td><code>https://solarsystemarg-lab.github.io/Facudls/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>9</td><td>💇‍♀️ Estética & Peluquería</td><td><code>https://solarsystemarg-lab.github.io/PG-esteticaIntegral/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>10</td><td>🏗️ Construcción y Reparaciones</td><td><code>https://solarsystemarg-lab.github.io/Repart/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>11</td><td>🔄 Convertidor Gratis</td><td><code>https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Convertidor-gratis-de-archivos/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>12</td><td>✨ Quiénes Somos</td><td><code>#quienes-somos</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
+<tr><td>13</td><td>🎮 Control de Acceso con QR + Panel Administrador + Socio + Juego — Ideal Streamers</td><td><code>https://solarsystemarg-lab.github.io/stonesjodaoficial/admin/index.html</code></td><td>Versión Dispositivo Móvil. Celular, ajustable para PC.</td><td>✅ Visible móvil</td></tr>
+<tr><td>14</td><td>📦 Preparación de Pedidos</td><td><code>https://solarsystemarg-lab.github.io/stonesjodaoficial/adminpedidos/index.html</code></td><td>Versión Dispositivo Móvil, adaptable para PC.</td><td>✅ Visible móvil</td></tr>
+<tr><td>15</td><td>🔥 50% OFF HOY - ¡Quiero mi Cupón!</td><td><code>#cupon</code></td><td>Versión PC, Ajustable. También en celular.</td><td>✅ Visible móvil</td></tr>
+</table></section>
+</main>
 <script>
-const tip=document.getElementById('tip');const def=tip.textContent;let armed=null,armedAt=0;
-function nameOf(b){return b.textContent.replace('👆 TOCÁ DE NUEVO','').trim()}
-function disarm(){if(armed){armed.classList.remove('armed');armed.setAttribute('aria-pressed','false')}armed=null}
-function go(b){const h=b.dataset.href;if(!h)return;if(h.startsWith('#')){const el=document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth'});else location.hash=h}else window.open(h,'_blank','noopener')}
+const tip=document.getElementById('tip');let armed=null;
+function nameOf(b){return b.textContent.replace('👆 TOCÁ DE NUEVO PARA ENTRAR','').replace(/^\d+\s*/,'').trim()}
+// SOLO UNO SELECCIONADO: al seleccionar otro botón, el primero se deselecciona / desactiva
+function deseleccionarAnterior(){if(armed){armed.classList.remove('armed');armed.setAttribute('aria-pressed','false');armed=null}}
+function go(b){const h=b.dataset.href;if(!h)return;if(h.startsWith('#')){const el=document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth'})}else window.open(h,'_blank','noopener')}
 document.querySelectorAll('button[data-href]').forEach(b=>{
  b.setAttribute('aria-pressed','false');
- b.addEventListener('mouseenter',()=>{if(armed!==b)tip.textContent=b.dataset.tip});
- b.addEventListener('focus',()=>{if(armed!==b)tip.textContent=b.dataset.tip});
  b.addEventListener('click',e=>{e.preventDefault();
-  const now=Date.now();
-  if(armed===b){if(now-armedAt>6000){disarm();tip.textContent='Se venció el tiempo. Tocá una vez para ver qué hace y otra vez para entrar.';return}disarm();go(b);return}
-  disarm();armed=b;armedAt=now;b.classList.add('armed');b.setAttribute('aria-pressed','true');tip.textContent='👆 Listo — tocá de nuevo '+nameOf(b)+' para entrar. '+b.dataset.tip;
+  // 2° toque en el mismo botón que late = entrar
+  if(armed===b){deseleccionarAnterior();go(b);return}
+  // 1° toque en OTRO botón = se deselecciona/desactiva el primero y se selecciona este
+  deseleccionarAnterior();
+  armed=b;b.classList.add('armed');b.setAttribute('aria-pressed','true');
+  const n=nameOf(b);
+  tip.innerHTML='👆 <b>Listo — tocá de nuevo '+n+' para entrar.</b><br>'+b.dataset.tip+'<br><span class="ver">'+b.dataset.ver+'</span><br><small>Solicitar usuarios y contraseñas demo a mi WhatsApp — Solicitar consulta.</small><div class="opts">'
+  +'<a class="opt" target="_blank" rel="noopener" href="https://wa.me/5491122927506?text='+encodeURIComponent('Hola SolarSystemArg Lab! Quiero usuarios y contraseñas demo de: '+n+' — Solicitar consulta.')+'">1️⃣ Usuarios y Contraseñas</a>'
+  +'<a class="opt" target="_blank" rel="noopener" href="https://wa.me/5491122927506?text='+encodeURIComponent('Hola SolarSystemArg Lab! Quiero solicitar tipo de servicio para: '+n+' — Solicitar consulta.')+'">2️⃣ Solicitar tipo de servicio</a>'
+  +'<a class="opt" target="_blank" rel="noopener" href="https://wa.me/5491122927506?text='+encodeURIComponent('Hola SolarSystemArg Lab! Quiero un Sistema a medida para mis recursos. Me interesa: '+n+' — Solicitar consulta.')+'">3️⃣ Sistema a medida para tus recursos</a></div>';
  });
 });
-document.addEventListener('click',e=>{if(!e.target.closest('button[data-href]')&&armed){disarm();tip.textContent=def}});
 </script></body></html>
