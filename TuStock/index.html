@@ -1,1 +1,185 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STOCK PRO - HTML Único</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial;background:#050A1F;color:#fff;padding-bottom:110px}
+header{position:sticky;top:0;background:#071024;padding:14px 16px;border-bottom:3px solid #00E676;z-index:10;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;font-size:22px} .logo span{color:#00E676}
+.card{background:#101B3D;border:1px solid #24365f;border-radius:16px;padding:16px;margin:14px}
+h2{margin:0 0 8px} h3{margin:14px 0 8px;color:#00E676}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334; background:#0A1128;color:#fff;margin:6px 0;font-size:15px}
+button{border:0;border-radius:12px;padding:12px 14px;font-weight:800;cursor:pointer;font-size:15px}
+.btn-green{background:#00E676;color:#000;box-shadow:0 0 16px #00E676} .btn-dark{background:#1E2A4A;color:#fff;border:2px solid #00E676}
+.btn-red{background:#FF3B30;color:#fff} .btn-orange{background:#FF9800;color:#000} .btn-ghost{background:#0A1128;color:#fff;border:1px solid #444}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px} .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.kpi{background:#0A1128;border:1px solid #2a3a63;border-radius:14px;padding:12px;text-align:center} .kpi b{font-size:22px;display:block}
+.badge{display:inline-block;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900}
+.b-red{background:#FF3B30}.b-orange{background:#FF9800;color:#000}.b-green{background:#00E676;color:#000}.b-blue{background:#2196F3}
+.prod{background:#0A1128;border:1px solid #2a3a63;border-radius:14px;padding:12px;margin:8px 0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0} .tabs button{flex:1;min-width:110px}
+table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;border-bottom:1px solid #2a3a63;text-align:left}
+.hidden{display:none!important}
+.toast{position:fixed;top:70px;left:12px;right:12px;background:#00E676;color:#000;padding:14px;border-radius:12px;font-weight:800;z-index:99;display:none;text-align:center}
+.help{background:#0B2A4A;border-left:4px solid #00E676;padding:10px;border-radius:10px;margin:10px 0;font-size:14px}
+/* BARRA INFERIOR OSCURA NEON */
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#050A1F!important;border-top:3px solid #00E676;display:flex;gap:6px;padding:8px 6px 10px;z-index:50;overflow-x:auto}
+.bottom button{flex:1;min-width:88px;background:#101B3D!important;color:#fff!important;border:2px solid #2a4a7a!important;padding:8px 4px;line-height:1.2}
+.bottom button small{display:block;font-size:11px;opacity:.9;margin-top:3px;font-weight:600}
+.bottom button.active{background:#00E676!important;color:#000!important;box-shadow:0 0 22px #00E676;border-color:#00E676!important}
+@media(max-width:600px){.grid,.grid3{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div id="toast" class="toast"></div>
+<header><div class="logo">STOCK <span>PRO</span> ⚡</div><div>Admin único</div></header>
+
+<!-- LOGIN -->
+<div id="login" class="card">
+<h2>🔐 Ingreso Administrador Único</h2><p>Demo: usuario <b>admin</b> / contraseña <b>admin123</b></p>
+<label>Usuario</label><input id="u" value="admin"><label>Contraseña</label><input id="p" type="password" value="admin123">
+<button class="btn-green" style="width:100%" onclick="login()">ENTRAR AL SISTEMA →</button>
+<div class="help">Tutorial: 1 Crear depósito → 2 Elegir rubro → 3 Crear ubicaciones → 4 Crear productos → 5 Recepción → 6 Reposición. El sistema te guía con mensajes.</div>
+</div>
+
+<div id="app" class="hidden">
+<!-- DASHBOARD -->
+<div id="sec-dashboard">
+<div class="card"><h2>📊 Dashboard</h2><div class="help">¿Qué hago acá? Veo el resumen: cuánto hay, qué falta reponer y qué vence.</div>
+<div class="grid3"><div class="kpi">Productos<b id="kProd">0</b></div><div class="kpi">Stock total<b id="kStock">0</b></div><div class="kpi">Para reponer<b id="kRep">0</b></div></div>
+<div class="grid" style="margin-top:10px"><div class="kpi" style="border-color:#FF3B30">🔴 Vencidos<b id="kVenc">0</b></div><div class="kpi" style="border-color:#FF9800">🟠 Por vencer 30 días<b id="kPorV">0</b></div></div>
+<div class="card" style="margin:12px 0 0"><h3>⚠️ Control de Vencimientos</h3><div id="vencList"></div></div>
+</div>
+<div class="card"><h3>🏬 Depósitos creados</h3><div id="depList"></div></div>
+</div>
+
+<!-- DEPOSITOS -->
+<div id="sec-depositos" class="hidden">
+<div class="card"><h2>🏬 Crear Depósito</h2><div class="help">Paso 1: Elegí tipo. Paso 2: Elegí rubro. Paso 3: Creá ubicaciones (heladera, góndola, rack).</div>
+<label>Nombre del depósito</label><input id="depNombre" placeholder="Ej: Almacén Don Pepe">
+<label>Tipo de depósito</label><select id="depTipo" onchange="cambiarRubro()"><option value="Almacén">Almacén / Comercio de barrio</option><option value="Supermercado">Supermercado</option><option value="Depósito Logístico">Depósito Logístico Grande</option></select>
+<label>Rubro (cambia campos y formato)</label><select id="depRubro"></select>
+<label>Ubicaciones físicas (separadas por coma)</label><input id="depUbic" value="Mostrador, Góndola G-01 P-01, Góndola G-02 P-02, Heladera 1, Freezer 1, Depósito Interno, Rack R-A-N1-P01">
+<button class="btn-green" onclick="crearDep()">+ CREAR DEPÓSITO</button>
+</div><div class="card"><h3>Depósitos</h3><div id="depList2"></div></div>
+</div>
+
+<!-- PRODUCTOS -->
+<div id="sec-productos" class="hidden">
+<div class="card"><h2>📦 Crear Producto - Base Central</h2><div class="help">El producto se crea UNA sola vez acá. Después la Recepción solo usa productos ya creados. Si el rubro exige vencimiento (Farmacia, Alimentos, etc) el vencimiento es OBLIGATORIO.</div>
+<div class="grid"><div><label>Nombre</label><input id="prNombre" placeholder="Ej: Leche Entera 1L"></div><div><label>Código / EAN</label><input id="prEan" placeholder="779..."></div></div>
+<div class="grid"><div><label>Rubro</label><select id="prRubro"></select></div><div><label>Rotación</label><select id="prRot"><option>Alta</option><option>Media</option><option>Baja</option></select></div></div>
+<div class="grid"><div><label>Ubicación de venta</label><select id="prUbic"><option>Mostrador</option><option>Góndola G-01 P-01</option><option>Góndola G-02 P-02</option><option>Heladera 1</option><option>Freezer 1</option><option>Depósito Interno</option></select></div><div><label>Stock mínimo</label><input id="prMin" type="number" value="5"></div></div>
+<div class="grid"><div><label>Stock en Depósito Interno</label><input id="prStockDep" type="number" value="20"></div><div><label>Stock en Venta (Mostrador/Góndola/Heladera)</label><input id="prStockVen" type="number" value="3"></div></div>
+<label><input type="checkbox" id="prTieneVenc" checked onchange="toggleVenc()"> Este producto TIENE vencimiento</label>
+<div id="vencBox"><label>Fecha de Vencimiento</label><input id="prVenc" type="date"><label>Lote</label><input id="prLote" placeholder="Ej: LOTE-001"></div>
+<label>Precio venta $</label><input id="prPrecio" type="number" value="1500">
+<button class="btn-green" onclick="crearProd()">+ CREAR PRODUCTO</button>
+<button class="btn-dark" onclick="crearAleatorios()">🎲 Crear 12 productos aleatorios de ejemplo</button>
+</div>
+<div class="card"><h3>Filtros</h3><div class="tabs"><button class="btn-ghost" onclick="filtro='todos';render()">Todos</button><button class="btn-ghost" onclick="filtro='vencidos';render()">🔴 Vencidos</button><button class="btn-ghost" onclick="filtro='porvencer';render()">🟠 Por vencer</button><button class="btn-ghost" onclick="filtro='alta';render()">🔥 Alta</button></div>
+<div id="prodList"></div></div>
+</div>
+
+<!-- RECEPCION -->
+<div id="sec-recepcion" class="hidden">
+<div class="card"><h2>🚚 Recepción de Carga - Declaración</h2><div class="help">Acá declarás la carga que llega. Solo podés usar productos ya creados. Si no existe, crealo en Productos primero.</div>
+<label>Proveedor</label><input id="recProv" placeholder="Ej: Distribuidora Sur"><label>N° Factura / Remito (obligatorio)</label><input id="recRemito" placeholder="Ej: FAC-000123 / REM-456">
+<label>Producto existente</label><select id="recProd"></select>
+<label>Cantidad unidades que ingresan</label><input id="recCant" type="number" value="10">
+<label>Si tiene vencimiento: Lote + Vencimiento</label><input id="recLote" placeholder="Lote"><input id="recVenc" type="date">
+<button class="btn-green" onclick="recepcion()">✅ CONFIRMAR RECEPCIÓN - SUMA STOCK</button>
+</div><div class="card"><h3>Historial / Documentación</h3><div id="histList"></div></div>
+</div>
+
+<!-- REPOSICION -->
+<div id="sec-reposicion" class="hidden">
+<div class="card"><h2>🔥 REPOSICIÓN - ALTA ROTACIÓN - URGENTE</h2><div class="help">Los de alta rotación van adelante, cerca del mostrador, porque son los que más se venden. Si faltan, se pierde venta. Al marcar como repuesto, descuenta SOLO del Depósito Interno y suma a venta.</div>
+<div class="grid3"><div class="kpi">🔥 Alta para reponer<b id="rAlta">0</b></div><div class="kpi">🧊 Heladeras<b id="rHel">0</b></div><div class="kpi">🛒 Mostrador+Góndolas<b id="rMG">0</b></div></div>
+<div class="tabs"><button class="btn-green" onclick="repFiltro='alta';render()">🔥 TODOS ALTA</button><button class="btn-dark" onclick="repFiltro='mostrador';render()">🛒 MOSTRADOR</button><button class="btn-dark" onclick="repFiltro='gondola';render()">🏬 GÓNDOLAS</button><button class="btn-dark" onclick="repFiltro='heladera';render()">🧊 HELADERAS</button><button class="btn-ghost" onclick="repFiltro='todos';render()">Todos</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-orange" onclick="reponerTodo()">Reponer TODO lo filtrado</button><span id="repCount" style="align-self:center"></span></div>
+<div id="repList"></div></div>
+</div>
+
+<!-- ADMIN -->
+<div id="sec-admin" class="hidden">
+<div class="card"><h2>🗂️ Administración / Documentación</h2><p>Todas las recepciones, reposiciones y movimientos con factura/remito, fecha, desde → hacia, stock antes/después.</p><div id="adminList"></div>
+<button class="btn-dark" onclick="localStorage.clear();location.reload()">Borrar demo y reiniciar</button></div>
+</div>
+
+<!-- TUTORIAL -->
+<div id="sec-tutorial" class="hidden">
+<div class="card"><h2>🎓 Tutorial paso a paso</h2>
+<p><b>1.</b> Crear depósito → elegir tipo y rubro</p><p><b>2.</b> Crear ubicaciones: Mostrador, Góndolas con N° y posición, Heladeras, Racks</p><p><b>3.</b> Crear productos en base central (con rotación Alta/Media/Baja y vencimiento si corresponde)</p><p><b>4.</b> Recepción: declarar Factura/Remito, elegir producto existente, sumar stock</p><p><b>5.</b> Reposición: reponer Alta Rotación primero, desde Depósito Interno → Mostrador/Góndola/Heladera. Descuenta solo de interno.</p><p><b>6.</b> Vencimientos: rojo = NO VENDER, naranja = vender primero (FEFO), verde = vigente</p></div>
+</div>
+</div>
+
+<!-- BARRA INFERIOR OSCURA NEON -->
+<nav class="bottom" id="bottomNav" style="display:none">
+<button data-sec="dashboard" class="active" onclick="show('dashboard',this)">📊<small>Dashboard<br>Resumen</small></button>
+<button data-sec="depositos" onclick="show('depositos',this)">🏬<small>Depósitos<br>Crear</small></button>
+<button data-sec="productos" onclick="show('productos',this)">📦<small>Productos<br>Base central</small></button>
+<button data-sec="recepcion" onclick="show('recepcion',this)">🚚<small>Recepción<br>Factura/Remito</small></button>
+<button data-sec="reposicion" onclick="show('reposicion',this)">🔥<small>Reposición<br>Alta rotación</small></button>
+<button data-sec="admin" onclick="show('admin',this)">🗂️<small>Admin<br>Documentación</small></button>
+<button data-sec="tutorial" onclick="show('tutorial',this)">🎓<small>Tutorial<br>Ayuda</small></button>
+</nav>
+
+<script>
+let filtro='todos', repFiltro='alta';
+let rubrosAlmacen=['Almacén general','Farmacia','Kiosco','Verdulería','Carnicería','Panadería','Ferretería','Pet Shop','Librería','Otro rubro'];
+let rubrosSuper=['Alimentos','Bebidas','Lácteos','Limpieza','Perfumería','Electrónica','Hogar','Carnicería','Verdulería','Panadería'];
+let rubrosLog=['Materiales grandes','Pallets','Construcción','Electrodomésticos','Ferretería','Alimentos'];
+let conVenc=['Farmacia','Alimentos','Bebidas','Lácteos','Carnicería','Panadería','Verdulería','Perfumería','Pet Shop','Pet Food'];
+let deps=JSON.parse(localStorage.getItem('stock_deps')||'null')||[{nombre:'Almacén Don Pepe',tipo:'Almacén',rubro:'Almacén general'},{nombre:'Super Sol',tipo:'Supermercado',rubro:'Alimentos'},{nombre:'Depósito Central',tipo:'Depósito Logístico',rubro:'Pallets'}];
+let prods=JSON.parse(localStorage.getItem('stock_prods')||'null')||[
+{n:'Leche Entera 1L',ean:'779123',rubro:'Lácteos',rot:'Alta',ubic:'Heladera 1',min:5,dep:24,ven:3,precio:1500,venc:datePlus(10),lote:'L-001',tieneVenc:true},
+{n:'Yogur Frutilla',ean:'779124',rubro:'Lácteos',rot:'Alta',ubic:'Heladera 1',min:6,dep:18,ven:2,precio:900,venc:datePlus(5),lote:'L-002',tieneVenc:true},
+{n:'Pan Lactal',ean:'779125',rubro:'Panadería',rot:'Alta',ubic:'Mostrador',min:4,dep:12,ven:2,precio:2200,venc:datePlus(3),lote:'L-003',tieneVenc:true},
+{n:'Arroz 1kg',ean:'779126',rubro:'Alimentos',rot:'Media',ubic:'Góndola G-01 P-01',min:5,dep:30,ven:8,precio:1800,venc:datePlus(180),lote:'L-004',tieneVenc:true},
+{n:'Ibuprofeno 400',ean:'779127',rubro:'Farmacia',rot:'Alta',ubic:'Mostrador',min:5,dep:15,ven:1,precio:3500,venc:datePlus(200),lote:'F-001',tieneVenc:true},
+{n:'Gaseosa Cola 2L',ean:'779128',rubro:'Bebidas',rot:'Alta',ubic:'Góndola G-02 P-02',min:6,dep:20,ven:3,precio:2800,venc:datePlus(90),lote:'B-001',tieneVenc:true},
+{n:'Detergente',ean:'779129',rubro:'Limpieza',rot:'Media',ubic:'Góndola G-01 P-01',min:4,dep:10,ven:6,precio:1200,venc:'',lote:'',tieneVenc:false},
+{n:'Taladro 750W',ean:'779130',rubro:'Ferretería',rot:'Baja',ubic:'Depósito Interno',min:2,dep:4,ven:1,precio:85000,venc:'',lote:'',tieneVenc:false},
+{n:'Pallet Cemento x50',ean:'779131',rubro:'Construcción',rot:'Media',ubic:'Depósito Interno',min:2,dep:8,ven:2,precio:120000,venc:'',lote:'',tieneVenc:false},
+{n:'Carne Vacuna kg',ean:'779132',rubro:'Carnicería',rot:'Alta',ubic:'Freezer 1',min:5,dep:14,ven:2,precio:9500,venc:datePlus(2),lote:'C-001',tieneVenc:true},
+];
+let hist=JSON.parse(localStorage.getItem('stock_hist')||'[]');
+function datePlus(d){let x=new Date();x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)}
+function save(){localStorage.setItem('stock_deps',JSON.stringify(deps));localStorage.setItem('stock_prods',JSON.stringify(prods));localStorage.setItem('stock_hist',JSON.stringify(hist))}
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3200)}
+function login(){if(document.getElementById('u').value==='admin'&&document.getElementById('p').value==='admin123'){document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('bottomNav').style.display='flex';cambiarRubro();llenarRubroProd();render();toast('¡Bienvenido admin! Empezá por Dashboard o Tutorial')}else toast('❌ Usuario o contraseña incorrectos')}
+function show(sec,btn){document.querySelectorAll('#app > div').forEach(d=>d.classList.add('hidden'));document.getElementById('sec-'+sec).classList.remove('hidden');document.querySelectorAll('.bottom button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function cambiarRubro(){let t=document.getElementById('depTipo').value;let arr=t==='Almacén'?rubrosAlmacen:t==='Supermercado'?rubrosSuper:rubrosLog;document.getElementById('depRubro').innerHTML=arr.map(r=>`<option>${r}</option>`).join('')}
+function llenarRubroProd(){let all=[...new Set([...rubrosAlmacen,...rubrosSuper,...rubrosLog,'Farmacia','Alimentos','Bebidas','Lácteos','Carnicería','Panadería','Verdulería','Perfumería','Limpieza','Ferretería','Construcción'])];document.getElementById('prRubro').innerHTML=all.map(r=>`<option>${r}</option>`).join('')}
+function toggleVenc(){document.getElementById('vencBox').style.display=document.getElementById('prTieneVenc').checked?'block':'none'}
+function crearDep(){let n=document.getElementById('depNombre').value.trim();if(!n)return toast('⚠️ Poné nombre del depósito');deps.push({nombre:n,tipo:document.getElementById('depTipo').value,rubro:document.getElementById('depRubro').value});save();render();toast('✅ Depósito creado: '+n)}
+function crearProd(){let n=document.getElementById('prNombre').value.trim();if(!n)return toast('⚠️ Poné nombre del producto');let rub=document.getElementById('prRubro').value;let tiene=document.getElementById('prTieneVenc').checked;let venc=document.getElementById('prVenc').value;if(conVenc.includes(rub)&&!venc){toast('⚠️ Este rubro EXIGE vencimiento: completá fecha');return}prods.push({n,ean:document.getElementById('prEan').value,rubro:rub,rot:document.getElementById('prRot').value,ubic:document.getElementById('prUbic').value,min:+document.getElementById('prMin').value||5,dep:+document.getElementById('prStockDep').value||0,ven:+document.getElementById('prStockVen').value||0,precio:+document.getElementById('prPrecio').value||0,venc,tieneVenc:tiene,lote:document.getElementById('prLote').value});save();render();toast('✅ Producto creado en base central: '+n)}
+function crearAleatorios(){let ex=[['Queso Cremoso','Lácteos','Heladera 1','Alta',8],['Manzana kg','Verdulería','Heladera 1','Alta',5],['Fideos 500g','Alimentos','Góndola G-01 P-01','Alta',10],['Jabón Tocador','Perfumería','Góndola G-01 P-01','Media',7],['Agua Mineral 2L','Bebidas','Góndola G-02 P-02','Alta',12],['Huevos x12','Alimentos','Heladera 1','Alta',4],['Harina 1kg','Alimentos','Góndola G-01 P-01','Media',9],['Shampoo 400ml','Perfumería','Góndola G-01 P-01','Media',6],['Papel Higiénico x4','Limpieza','Góndola G-02 P-02','Alta',11],['Medialunas x6','Panadería','Mostrador','Alta',3],['Alimento Perro 3kg','Pet Shop','Góndola G-02 P-02','Media',8],['Tornillos x100','Ferretería','Depósito Interno','Baja',15]];ex.forEach(e=>{prods.push({n:e[0],ean:'779'+Math.floor(Math.random()*900+100),rubro:e[1],rot:e[3],ubic:e[2],min:5,dep:20,ven:2,precio:1500,venc:datePlus(30),lote:'AUTO-001',tieneVenc:conVenc.includes(e[1])})});save();render();toast('🎲 12 productos aleatorios creados')}
+function diasVenc(p){if(!p.tieneVenc||!p.venc)return null;let hoy=new Date();hoy.setHours(0,0,0,0);let v=new Date(p.venc+'T00:00:00');return Math.round((v-hoy)/86400000)}
+function estadoVenc(p){let d=diasVenc(p);if(d===null)return {txt:'Sin vencimiento',cls:'b-blue'};if(d<0)return {txt:'VENCIDO hace '+Math.abs(d)+' días',cls:'b-red'};if(d<=30)return {txt:'Vence en '+d+' días',cls:'b-orange'};return {txt:'Vigente - vence en '+d+' días',cls:'b-green'}}
+function recepcion(){let idx=document.getElementById('recProd').value;if(idx==='')return toast('⚠️ No hay productos. Creá uno primero en Productos');let p=prods[+idx];let cant=+document.getElementById('recCant').value||0;let rem=document.getElementById('recRemito').value.trim();if(!rem)return toast('⚠️ Falta N° Factura / Remito');if(p.tieneVenc&&(!document.getElementById('recLote').value||!document.getElementById('recVenc').value))return toast('⚠️ Este producto exige Lote + Vencimiento');p.dep+=cant;if(document.getElementById('recVenc').value)p.venc=document.getElementById('recVenc').value;if(document.getElementById('recLote').value)p.lote=document.getElementById('recLote').value;hist.unshift({tipo:'RECEPCIÓN',fecha:new Date().toLocaleString(),prod:p.n,cant,desde:'Proveedor '+document.getElementById('recProv').value,hacia:'Depósito Interno',detalle:'Factura/Remito: '+rem+' | Lote: '+(p.lote||'-')+' | Venc: '+(p.venc||'-')});save();render();toast('✅ Recepción confirmada: +'+cant+' de '+p.n+' - Stock actualizado')}
+function reponer(i){let p=prods[i];let sugerido=Math.max(p.min*2-p.ven,1);if(p.dep<sugerido)return toast('⚠️ No alcanza en Depósito Interno para '+p.n+'. Quedan '+p.dep+'. Hacé Recepción de Carga.');let antesDep=p.dep,antesVen=p.ven;p.dep-=sugerido;p.ven+=sugerido;hist.unshift({tipo:'REPOSICIÓN',fecha:new Date().toLocaleString(),prod:p.n,cant:sugerido,desde:'Depósito Interno',hacia:p.ubic,detalle:'Stock Interno antes '+antesDep+' → después '+p.dep+' | Venta antes '+antesVen+' → después '+p.ven});save();render();toast('✅ ¡Repuesto! Se descontó '+sugerido+' de Depósito Interno y se sumó a '+p.ubic+' - '+p.n)}
+function reponerTodo(){let lista=filtrarRep();if(!lista.length)return toast('No hay nada para reponer en este filtro');let ok=0;lista.forEach(p=>{let idx=prods.indexOf(p);let sug=Math.max(p.min*2-p.ven,1);if(p.dep>=sug){p.dep-=sug;p.ven+=sug;hist.unshift({tipo:'REPOSICIÓN',fecha:new Date().toLocaleString(),prod:p.n,cant:sug,desde:'Depósito Interno',hacia:p.ubic,detalle:'Reposición masiva'});ok++}});save();render();toast('✅ Reposición masiva: '+ok+' productos repuestos')}
+function filtrarRep(){return prods.filter(p=>{let falta=p.ven<=p.min;if(!falta)return false;if(repFiltro==='alta')return p.rot==='Alta';if(repFiltro==='mostrador')return p.ubic.includes('Mostrador');if(repFiltro==='gondola')return p.ubic.includes('Góndola');if(repFiltro==='heladera')return p.ubic.includes('Heladera')||p.ubic.includes('Freezer');return true}).sort((a,b)=>(diasVenc(a)??999)-(diasVenc(b)??999))}
+function render(){
+document.getElementById('kProd').textContent=prods.length;
+document.getElementById('kStock').textContent=prods.reduce((s,p)=>s+p.dep+p.ven,0);
+let reps=prods.filter(p=>p.ven<=p.min);document.getElementById('kRep').textContent=reps.length;
+document.getElementById('kVenc').textContent=prods.filter(p=>diasVenc(p)!==null&&diasVenc(p)<0).length;
+document.getElementById('kPorV').textContent=prods.filter(p=>{let d=diasVenc(p);return d!==null&&d>=0&&d<=30}).length;
+document.getElementById('rAlta').textContent=prods.filter(p=>p.rot==='Alta'&&p.ven<=p.min).length;
+document.getElementById('rHel').textContent=prods.filter(p=>(p.ubic.includes('Heladera')||p.ubic.includes('Freezer'))&&p.ven<=p.min).length;
+document.getElementById('rMG').textContent=prods.filter(p=>(p.ubic.includes('Mostrador')||p.ubic.includes('Góndola'))&&p.ven<=p.min).length;
+document.getElementById('depList').innerHTML=deps.map(d=>`<div class="prod">🏬 <b>${d.nombre}</b> - ${d.tipo} - Rubro: ${d.rubro}</div>`).join('');
+document.getElementById('depList2').innerHTML=document.getElementById('depList').innerHTML;
+document.getElementById('recProd').innerHTML=prods.map((p,i)=>`<option value="${i}">${p.n} - Stock Interno: ${p.dep} - Venta: ${p.ven}</option>`).join('');
+let vencHtml=prods.filter(p=>diasVenc(p)!==null&&diasVenc(p)<=30).map(p=>{let e=estadoVenc(p);return `<div class="prod">${p.n} - <span class="badge ${e.cls}">${e.txt}</span> - ${p.ubic} - Lote ${p.lote||'-'}</div>`}).join('')||'Sin alertas de vencimiento ✅';
+document.getElementById('vencList').innerHTML=vencHtml;
+let lista=prods.filter(p=>{if(filtro==='vencidos')return diasVenc(p)!==null&&diasVenc(p)<0;if(filtro==='porvencer'){let d=diasVenc(p);return d!==null&&d>=0&&d<=30}if(filtro==='alta')return p.rot==='Alta';return true});
+document.getElementById('prodList').innerHTML=lista.map(p=>{let e=estadoVenc(p);let idx=prods.indexOf(p);return `<div class="prod"><b>${p.n}</b> <span class="badge ${p.rot==='Alta'?'b-red':p.rot==='Media'?'b-orange':'b-blue'}">${p.rot} ROTACIÓN</span> <span class="badge ${e.cls}">${e.txt}</span><br>Rubro: ${p.rubro} | Ubicación: ${p.ubic}<br>Venta: <b>${p.ven}</b> | Interno: <b>${p.dep}</b> | Mínimo: ${p.min} | Precio: $${p.precio}<br><button class="btn-green" onclick="reponer(${idx})">Reponer</button> <button class="btn-ghost" onclick="prods[${idx}].ven+=1;save();render()">+1 Venta</button></div>`}).join('')||'Sin productos en este filtro';
+let rep=filtrarRep();document.getElementById('repCount').textContent=rep.length+' productos para reponer en este filtro';
+document.getElementById('repList').innerHTML=rep.map(p=>{let e=estadoVenc(p);let idx=prods.indexOf(p);return `<div class="prod"><b>${p.n}</b> <span class="badge b-red">ALTA ROTACIÓN - REPONER YA</span> <span class="badge ${e.cls}">${e.txt}</span><br>📍 ${p.ubic} | Rubro ${p.rubro}<br>Venta: <b>${p.ven}</b> | Mínimo: ${p.min} | Interno disponible: <b>${p.dep}</b> | Sugerido: <b>${Math.max(p.min*2-p.ven,1)}</b><br>Desde: Depósito Interno → Hacia: ${p.ubic}<br><button class="btn-green" onclick="reponer(${idx})">✅ Marcar como repuesto - Descuenta de Interno</button></div>`}).join('')||'<p>✅ Nada para reponer en este filtro</p>';
+document.getElementById('histList').innerHTML=hist.slice(0,20).map(h=>`<div class="prod"><b>${h.tipo}</b> - ${h.fecha}<br>${h.prod} - Cant: ${h.cant}<br>${h.desde} → ${h.hacia}<br><small>${h.detalle}</small></div>`).join('')||'Sin movimientos todavía';
+document.getElementById('adminList').innerHTML=document.getElementById('histList').innerHTML;
+}
+</script></body></html>
 
