@@ -1,144 +1,87 @@
-<!DOCTYPE html>
-<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>SolarSystemArg Lab — Todos los botones móvil</title>
-<style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#07080F;color:#F8FAFC;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:inherit}
-.top{background:#07080F;border-bottom:1px solid rgba(255,255,255,.12);padding:12px 10px 10px}
-.brand{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:900;font-size:19px;text-align:center}
-.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#9EA6C4;font-weight:800;margin-top:2px}
-.hint{text-align:center;color:#C3C8DC;font-size:13px;margin:8px 6px 0;line-height:1.5}
-.count{text-align:center;margin:10px 0 0}
-.count span{display:inline-block;background:#FFE600;color:#111;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900}
-.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:1180px;margin:12px auto 0}
-.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:52px;padding:13px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.35);font-size:14.5px;font-weight:800;line-height:1.3;cursor:pointer;background:#151627;color:#fff;touch-action:manipulation;user-select:none;width:100%}
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>SolarSystemArg Lab — Caja Registradora Tu Negocio</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:#07080F;color:#F8FAFC;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}a{color:inherit}
+.top{background:#07080F;border-bottom:1px solid rgba(255,255,255,.12);padding:12px 10px}
+.brand{display:flex;gap:8px;align-items:center;justify-content:center;font-weight:900;font-size:19px;text-align:center}.brand small{display:block;font-size:9px;letter-spacing:.18em;color:#9EA6C4;font-weight:800;margin-top:2px}
+.menu{display:flex;flex-direction:column;gap:14px;max-width:1180px;margin:12px auto 0;padding:0 4px}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:58px;padding:14px 12px;border-radius:16px;border:1px solid rgba(255,255,255,.35);font-size:15px;font-weight:800;line-height:1.3;cursor:pointer;color:#fff;touch-action:manipulation;user-select:none;width:100%}
 .num{flex:0 0 24px;height:24px;border-radius:50%;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.6);display:inline-flex;align-items:center;justify-content:center;font-size:11px}
 .btn.armed{border-color:#FFE600!important;background:#2A2200!important;color:#fff!important;box-shadow:0 0 0 3px rgba(255,230,0,.45),0 0 26px rgba(255,230,0,.7)!important;animation:latido .85s ease-in-out infinite;z-index:4}
 @keyframes latido{0%,100%{transform:scale(1)}25%{transform:scale(1.04)}50%{transform:scale(1.01)}75%{transform:scale(1.06)}}
-.again{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:#FFE600;color:#181100;border:1px solid #fff;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:900;white-space:nowrap;display:none;z-index:6}
-.btn.armed .again{display:block}
-.tip{max-width:1060px;margin:16px auto 0;background:#0E0F18;border:2px solid #8B5CF6;border-radius:18px;padding:14px 14px;text-align:center;font-size:14.5px;line-height:1.55;min-height:70px}
+.again{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:#FFE600;color:#181100;border:1px solid #fff;border-radius:999px;padding:5px 9px;font-size:10px;font-weight:900;white-space:nowrap;display:none;z-index:6}.btn.armed .again{display:block}
+.tip{max-width:1060px;margin:16px auto 0;background:#0E0F18;border:2px solid #8B5CF6;border-radius:18px;padding:14px;text-align:center;font-size:14.5px;line-height:1.55;scroll-margin-top:12px}
 .tip b{color:#FFE600}.ver{display:inline-block;background:#FFE600;color:#111;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:900;margin:6px 0}
-.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.opt{display:flex;align-items:center;justify-content:center;background:#25D366;color:#04120C;border:1px solid #fff;border-radius:12px;padding:11px 10px;font-size:13.5px;font-weight:900;text-decoration:none}
-.opt:nth-child(2){background:#fff;color:#111}.opt:nth-child(3){background:#8B5CF6;color:#fff}
-main{max-width:1120px;margin:0 auto;padding:18px 12px 40px;text-align:center}
-h1{font-size:clamp(40px,9vw,80px);line-height:.95;margin:14px 0 6px}h1 span{background:linear-gradient(90deg,#A78BFA,#00E5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-.venture{font-size:clamp(28px,6vw,56px);font-weight:900;background:linear-gradient(90deg,#FF2E9A,#A855F7,#00E5FF,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}
-.seccion{margin-top:18px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px}
-.seccion h2{margin:0 0 8px;font-size:20px}.seccion p{color:#C3C8DC;line-height:1.6;font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:12px}th,td{border:1px solid rgba(255,255,255,.15);padding:8px;text-align:left;vertical-align:top}th{background:#1A1B2E}code{word-break:break-all;color:#FFE600}
-/* MÓVIL: todos los botones a ancho completo, uno abajo del otro, bien visibles */
-@media(max-width:760px){.menu{flex-direction:column;gap:14px;padding:0 4px}.btn{flex:1 1 100%;min-height:58px;font-size:15px;padding:14px 12px}.tip{font-size:14.5px}}
-/* PC: 2 columnas */
+.leyenda-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px;margin-top:8px;text-align:left}.leyenda-box b{color:#fff}
+.probar{display:block;width:100%;background:#FFE600;color:#111;border:2px solid #fff;border-radius:12px;padding:14px 12px;font-size:16px;font-weight:900;cursor:pointer;margin:10px 0 4px;box-shadow:0 0 18px rgba(255,230,0,.5)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:10px}.opt{display:flex;align-items:center;justify-content:center;background:#25D366;color:#04120C;border:1px solid #fff;border-radius:12px;padding:11px 10px;font-size:13.5px;font-weight:900;text-decoration:none}.opt:nth-child(2){background:#fff;color:#111}.opt:nth-child(3){background:#8B5CF6;color:#fff}
+main{max-width:1120px;margin:0 auto;padding:18px 12px 40px;text-align:center}h1{font-size:clamp(40px,9vw,80px);line-height:.95;margin:14px 0 6px}h1 span{background:linear-gradient(90deg,#A78BFA,#00E5FF);-webkit-background-clip:text;background-clip:text;color:transparent}.venture{font-size:clamp(28px,6vw,56px);font-weight:900;background:linear-gradient(90deg,#FF2E9A,#A855F7,#00E5FF,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.seccion{margin-top:18px;text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px}.seccion h2{margin:0 0 8px;font-size:20px}.seccion p{color:#C3C8DC;line-height:1.6;font-size:14px}
 @media(min-width:761px){.menu{display:grid;grid-template-columns:1fr 1fr}.opts{flex-direction:row;flex-wrap:wrap;justify-content:center}.opt{flex:1 1 30%}}
-
-/* PRESENTACION FLASH - SOLO LA PRIMERA VEZ */
-#splash{position:fixed;inset:0;z-index:9999;background:#07080F;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
-#splash.oculto{display:none}
-#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#splash.flash-on #flash{animation:flashazo 1.1s ease-out 1}
-@keyframes flashazo{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
-.splash-logo{font-size:clamp(38px,10vw,84px);font-weight:900;line-height:.95;letter-spacing:-.02em;animation:entra 0.9s ease-out both}
-.splash-logo span{background:linear-gradient(90deg,#FF2E9A,#A855F7,#00E5FF,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}
-.splash-sub{color:#C3C8DC;font-weight:800;letter-spacing:.28em;font-size:12px;margin-top:10px;animation:entra 0.9s .15s ease-out both}
-.splash-tag{color:#FFE600;font-weight:900;margin-top:14px;font-size:15px;animation:entra 0.9s .3s ease-out both}
-@keyframes entra{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
-#btnIngresar{margin-top:26px;background:linear-gradient(90deg,#FF2E9A,#7C3AED,#00E5FF,#F59E0B);border:2px solid #fff;color:#fff;border-radius:999px;padding:16px 28px;font-size:18px;font-weight:900;cursor:pointer;animation:latido .85s ease-in-out infinite, entra 0.9s .45s ease-out both;box-shadow:0 0 30px rgba(255,255,255,.35)}
-#btnIngresar:active{transform:scale(.97)}
-#splash.saliendo{animation:salida .7s ease-in both}
-@keyframes salida{to{opacity:0;transform:scale(1.06)}}
-.splash-mini{position:absolute;bottom:18px;left:0;right:0;color:#8E97B8;font-size:11px}
+#splash{position:fixed;inset:0;z-index:9999;background:#07080F;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#splash.flash-on #flash{animation:flashazo 1.1s ease-out 1}@keyframes flashazo{0%{opacity:0}15%{opacity:1}100%{opacity:0}}.splash-logo{font-size:clamp(38px,10vw,84px);font-weight:900;line-height:.95}.splash-logo span{background:linear-gradient(90deg,#FF2E9A,#A855F7,#00E5FF,#F59E0B);-webkit-background-clip:text;background-clip:text;color:transparent}.splash-sub{color:#C3C8DC;font-weight:800;letter-spacing:.28em;font-size:12px;margin-top:10px}.splash-tag{color:#FFE600;font-weight:900;margin-top:14px}#btnIngresar{margin-top:26px;background:linear-gradient(90deg,#FF2E9A,#7C3AED,#00E5FF,#F59E0B);border:2px solid #fff;color:#fff;border-radius:999px;padding:16px 28px;font-size:18px;font-weight:900;cursor:pointer;animation:latido .85s ease-in-out infinite;box-shadow:0 0 30px rgba(255,255,255,.35)}#splash.saliendo{animation:salida .7s ease-in both}@keyframes salida{to{opacity:0;transform:scale(1.06)}}.splash-mini{position:absolute;bottom:18px;left:0;right:0;color:#8E97B8;font-size:11px}
 </style></head><body>
-<div id="splash" role="dialog" aria-label="Presentación SolarSystemArg Lab">
-<div id="flash"></div>
-<div class="splash-logo">Solar System<br><span>ARG LAB</span></div>
-<div class="splash-sub">VENTURE STUDIO</div>
-<div class="splash-tag">Creamos tu sistema solar de ventas ☀</div>
-<button id="btnIngresar">▶ INGRESAR A SITIO</button>
-<div class="splash-mini">Tocá INGRESAR y entras a la página. Esta presentación aparece solo una vez.</div>
-</div>
-
+<div id="splash"><div id="flash"></div><div class="splash-logo">Solar System<br><span>ARG LAB</span></div><div class="splash-sub">VENTURE STUDIO</div><div class="splash-tag">Creamos tu sistema solar de ventas ☀</div><button id="btnIngresar">▶ INGRESAR A SITIO</button><div class="splash-mini">Tocá INGRESAR y entras a la página. Esta presentación aparece solo una vez.</div></div>
 <header class="top"><div class="brand"><span>☀</span><span>SolarSystemArg<small>LAB · ECOMMERCE</small></span></div>
-<p class="hint">📱 <b>Versión móvil verificada:</b> todos los botones se ven completos, grandes y uno abajo del otro.<br>1° toque = leyenda + botón latiendo — queda latiendo hasta que lo vuelvas a tocar — 2° toque en el botón que late = entrás.</p>
-<div class="count"><span>✅ 15 BOTONES — TODOS VISIBLES EN CELULAR</span></div>
-<nav class="menu"><button class="btn" data-num="1" style="background:#0F766E;color:#fff" data-name="🧾 Caja Registradora - Tu Negocio" data-tip="Caja profesional para almacén y fiambrería. Va donde iba Demo Comercial." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Demo-comercial/index.html"><span class="num">1</span> 🧾 Caja Registradora - Tu Negocio<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="2" style="background:#1E293B;color:#fff" data-name="🛡 Manual Anti-Estafas" data-tip="Guía para que tus clientes compren con confianza y sin miedo." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/manual-anti-estafas/index.html"><span class="num">2</span> 🛡 Manual Anti-Estafas<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="3" style="background:#064E3B;color:#fff" data-name="🌱 Control de Cultivo" data-tip="Seguimiento, registros y organización de tu cultivo." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/tucultivo/index.html"><span class="num">3</span> 🌱 Control de Cultivo<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="4" style="background:#BE185D;color:#fff" data-name="🎨 Studio Tattoo y Piercing" data-tip="Reserva de turnos, artistas y diseños." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/Studiotatoo/index.html"><span class="num">4</span> 🎨 Studio Tattoo y Piercing<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="5" style="background:#10B981;color:#04120C" data-name="🛒 Mercado Tienda QR" data-tip="Recuperá clientes con QR, campañas, cupones y reparto." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/mercadotienda/index.html"><span class="num">5</span> 🛒 Mercado Tienda QR<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="6" style="background:#F59E0B;color:#04120C" data-name="🍷 Demo Vinoteca / Cotillón" data-tip="Tienda para vinoteca y cotillón, ideal para eventos, fiestas y casamientos." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/cotillondemo/index.html"><span class="num">6</span> 🍷 Demo Vinoteca / Cotillón<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="7" style="background:#0891B2;color:#fff" data-name="🦷 Demo Odontología" data-tip="Sistema para consultorios con turnos, fichas y confirmación." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/Plandental/index.html"><span class="num">7</span> 🦷 Demo Odontología<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="8" style="background:#0B0714;color:#fff" data-name="🎸 Bandas y Artistas" data-tip="Venta de merchandising y entradas para bandas y artistas." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/Facudls/index.html"><span class="num">8</span> 🎸 Bandas y Artistas<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="9" style="background:#7C3AED;color:#fff" data-name="💇‍♀️ Estética &amp; Peluquería" data-tip="Sistema para estética integral y peluquería, turnos y servicios." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/PG-esteticaIntegral/index.html"><span class="num">9</span> 💇‍♀️ Estética & Peluquería<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="10" style="background:#EA580C;color:#fff" data-name="🏗️ Construcción y Reparaciones" data-tip="Sistema para construcción y reparaciones, pedidos y trabajos." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/Repart/index.html"><span class="num">10</span> 🏗️ Construcción y Reparaciones<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="11" style="background:#0E7490;color:#fff" data-name="🔄 Convertidor Gratis" data-tip="Herramienta gratuita para atraer visitas y convertirlas en clientes." data-ver="Versión PC, Ajustable." data-href="https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Convertidor-gratis-de-archivos/index.html"><span class="num">11</span> 🔄 Convertidor Gratis<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="12" style="background:#7C3AED;color:#fff" data-name="✨ Quiénes Somos" data-tip="Armamos tiendas online a medida, divertidas y que venden." data-ver="Versión PC, Ajustable." data-href="#quienes-somos"><span class="num">12</span> ✨ Quiénes Somos<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="13" style="background:#111827;color:#fff" data-name="🎮 Control de Acceso con QR + Panel Administrador + Socio + Juego — Ideal Streamers" data-tip="Control de acceso con QR, panel administrador, socio y juego. Ideal promoción Streamers. Control de venta tienda online y estado de entregas." data-ver="Versión Dispositivo Móvil. Celular, ajustable para PC." data-href="https://solarsystemarg-lab.github.io/stonesjodaoficial/admin/index.html"><span class="num">13</span> 🎮 Control de Acceso con QR + Panel Administrador + Socio + Juego — Ideal Streamers<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="14" style="background:#065F46;color:#fff" data-name="📦 Preparación de Pedidos" data-tip="Preparación de pedidos, control y seguimiento." data-ver="Versión Dispositivo Móvil, adaptable para PC." data-href="https://solarsystemarg-lab.github.io/stonesjodaoficial/adminpedidos/index.html"><span class="num">14</span> 📦 Preparación de Pedidos<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
-<button class="btn" data-num="15" style="background:#FF2E9A;color:#fff" data-name="🔥 50% OFF HOY - ¡Quiero mi Cupón!" data-tip="Cupón para desarrollo y diseño de sistema a medida." data-ver="Versión PC, Ajustable. También en celular." data-href="#cupon"><span class="num">15</span> 🔥 50% OFF HOY - ¡Quiero mi Cupón!<span class="again">👆 TOCÁ DE NUEVO PARA ENTRAR</span></button>
+<nav class="menu"><button class="btn" data-id="btn1" style="background:#0F766E;color:#fff" data-name="🧾 Caja Registradora - Tu Negocio" data-tip="Caja profesional para almacén y fiambrería. Va donde iba Demo Comercial." data-ver="Versión PC, Ajustable."><span class="num">1</span> 🧾 Caja Registradora - Tu Negocio<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn2" style="background:#1E293B;color:#fff" data-name="🛡 Manual Anti-Estafas" data-tip="Guía para que tus clientes compren con confianza y sin miedo." data-ver="Versión PC, Ajustable."><span class="num">2</span> 🛡 Manual Anti-Estafas<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn3" style="background:#064E3B;color:#fff" data-name="🌱 Control de Cultivo" data-tip="Seguimiento, registros y organización de tu cultivo." data-ver="Versión PC, Ajustable."><span class="num">3</span> 🌱 Control de Cultivo<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn4" style="background:#BE185D;color:#fff" data-name="🎨 Studio Tattoo y Piercing" data-tip="Reserva de turnos, artistas y diseños." data-ver="Versión PC, Ajustable."><span class="num">4</span> 🎨 Studio Tattoo y Piercing<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn5" style="background:#10B981;color:#04120C" data-name="🛒 Mercado Tienda QR" data-tip="Recuperá clientes con QR, campañas, cupones y reparto." data-ver="Versión PC, Ajustable."><span class="num">5</span> 🛒 Mercado Tienda QR<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn6" style="background:#F59E0B;color:#04120C" data-name="🍷 Demo Vinoteca / Cotillón" data-tip="Tienda para vinoteca y cotillón, ideal para eventos, fiestas y casamientos." data-ver="Versión PC, Ajustable."><span class="num">6</span> 🍷 Demo Vinoteca / Cotillón<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn7" style="background:#0891B2;color:#fff" data-name="🦷 Demo Odontología" data-tip="Sistema para consultorios con turnos, fichas y confirmación." data-ver="Versión PC, Ajustable."><span class="num">7</span> 🦷 Demo Odontología<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn8" style="background:#0B0714;color:#fff" data-name="🎸 Bandas y Artistas" data-tip="Venta de merchandising y entradas para bandas y artistas." data-ver="Versión PC, Ajustable."><span class="num">8</span> 🎸 Bandas y Artistas<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn9" style="background:#7C3AED;color:#fff" data-name="💇‍♀️ Estética &amp; Peluquería" data-tip="Sistema para estética integral y peluquería, turnos y servicios." data-ver="Versión PC, Ajustable."><span class="num">9</span> 💇‍♀️ Estética & Peluquería<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn10" style="background:#EA580C;color:#fff" data-name="🏗️ Construcción y Reparaciones" data-tip="Sistema para construcción y reparaciones, pedidos y trabajos." data-ver="Versión PC, Ajustable."><span class="num">10</span> 🏗️ Construcción y Reparaciones<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn11" style="background:#0E7490;color:#fff" data-name="🔄 Convertidor Gratis" data-tip="Herramienta gratuita para atraer visitas y convertirlas en clientes." data-ver="Versión PC, Ajustable."><span class="num">11</span> 🔄 Convertidor Gratis<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn12" style="background:#7C3AED;color:#fff" data-name="✨ Quiénes Somos" data-tip="Quiénes Somos: qué es un Venture Studio, cómo recuperás pérdidas con control de vencimientos y reducción de costos, y la solución para tu negocio." data-ver="Versión PC, Ajustable."><span class="num">12</span> ✨ Quiénes Somos<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn13" style="background:#111827;color:#fff" data-name="🎮 Control de Acceso con QR + Panel Administrador + Socio + Juego — Ideal Streamers" data-tip="Control de acceso con QR, panel administrador, socio y juego. Ideal promoción Streamers. Control de venta tienda online y estado de entregas." data-ver="Versión Dispositivo Móvil. Celular, ajustable para PC."><span class="num">13</span> 🎮 Control de Acceso con QR + Panel Administrador + Socio + Juego — Ideal Streamers<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn14" style="background:#065F46;color:#fff" data-name="📦 Preparación de Pedidos" data-tip="Preparación de pedidos, control y seguimiento." data-ver="Versión Dispositivo Móvil, adaptable para PC."><span class="num">14</span> 📦 Preparación de Pedidos<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn15" style="background:#059669;color:#fff" data-name="📦 Sistema de control de Stock" data-tip="Sistema de control de Stock: controlá stock, vencimientos y costos. Recuperá pérdidas y bajá costos." data-ver="Versión PC, Ajustable."><span class="num">15</span> 📦 Sistema de control de Stock<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
+<button class="btn" data-id="btn16" style="background:#FF2E9A;color:#fff" data-name="🔥 50% OFF HOY - ¡Quiero mi Cupón!" data-tip="Cupón para desarrollo y diseño de sistema a medida." data-ver="Versión PC, Ajustable. También en celular."><span class="num">16</span> 🔥 50% OFF HOY - ¡Quiero mi Cupón!<span class="again">👆 SELECCIONADO — MIRÁ LA LEYENDA</span></button>
 </nav>
-<div class="tip" id="tip" aria-live="polite">👇 Tocá un botón. Abajo aparece su leyenda, su versión, y las 3 opciones por WhatsApp. El botón queda <b>moviéndose, agrandándose y achicándose</b>, esperando que lo vuelvas a apretar para entrar.</div></header>
+<div class="tip" id="tip">👇 Tocá un botón del menú. Te direcciona directo a esta <b>leyenda</b>, queda acá esperando. Solo <b>▶ PROBAR DEMO</b> en la leyenda entra a su URL.</div></header>
 <main><h1>SolarSystemArg <span>Lab</span></h1><div class="venture">VENTURE STUDIO</div>
-<p style="color:#C3C8DC;max-width:760px;margin:14px auto;line-height:1.6">1° toque = preselección con leyenda. 2° toque en el botón que late = redirección a la URL de ese sistema. En todas las leyendas podés solicitar usuarios y contraseñas demo por WhatsApp.</p>
-<section class="seccion" id="quienes-somos"><h2>✨ Quiénes Somos</h2><p>Armamos tiendas online a medida, divertidas y que venden.</p></section>
+<p style="color:#C3C8DC;max-width:760px;margin:14px auto;line-height:1.6">Los 16 botones del menú SOLO te llevan a la leyenda y quedan esperando. Solo el botón <b>PROBAR DEMO</b> entra a la URL de ese sistema.</p>
+<section class="seccion" id="quienes-somos"><h2>✨ Quiénes Somos — SolarSystemArg Lab</h2>
+<p><b>Somos SolarSystemArg Lab, un Venture Studio.</b></p>
+<p>¿Qué es un Venture Studio? No somos solo una agencia que te hace una página y se va. Somos un laboratorio que <b>crea, prueba, lanza y acompaña negocios</b> como si fueran nuestros. Investigamos tu rubro, detectamos dónde estás perdiendo plata, tiempo y clientes, y construimos el sistema exacto que tu negocio necesita para crecer.</p>
+<p>✅ <b>Desarrollo comprensivo, no parches.</b> Analizamos todo tu negocio: ventas, stock, caja, clientes, pedidos, vencimientos y costos.</p>
+<p>✅ <b>Encontrá la solución para tu negocio.</b> Tienda con QR, Tu Negocio con escaneo EAN, consultorio, estética, tattoo, vinoteca, cotillón, banda o emprendimiento.</p>
+<p>✅ <b>Recuperá pérdidas con control de fechas de vencimiento.</b> Te avisan antes de que venzan, te ordenan qué vender primero, y convierten stock parado en plata.</p>
+<p>✅ <b>Reducción de costos.</b> Menos errores, menos papel, menos tiempo perdido. Cobros claros, stock real.</p>
+<p>✅ <b>Acompañamiento real.</b> Usuarios y contraseñas demo para probar, y sistema <b>a medida para tus recursos</b>.</p></section>
 <section class="seccion" id="cupon"><h2>🔥 50% OFF HOY - ¡Quiero mi Cupón!</h2><p>Cupón para sistema a medida. Escribinos por WhatsApp con la palabra <b>CUPON 50%</b>.</p></section>
-<section class="seccion"><h2>✅ Control — 15 botones, todos visibles en móvil</h2><table><tr><th>#</th><th>Botón</th><th>Redirecciona a</th><th>Versión</th><th>Móvil</th></tr><tr><td>1</td><td>🧾 Caja Registradora - Tu Negocio</td><td><code>https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Demo-comercial/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>2</td><td>🛡 Manual Anti-Estafas</td><td><code>https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/manual-anti-estafas/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>3</td><td>🌱 Control de Cultivo</td><td><code>https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/tucultivo/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>4</td><td>🎨 Studio Tattoo y Piercing</td><td><code>https://solarsystemarg-lab.github.io/Studiotatoo/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>5</td><td>🛒 Mercado Tienda QR</td><td><code>https://solarsystemarg-lab.github.io/mercadotienda/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>6</td><td>🍷 Demo Vinoteca / Cotillón</td><td><code>https://solarsystemarg-lab.github.io/cotillondemo/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>7</td><td>🦷 Demo Odontología</td><td><code>https://solarsystemarg-lab.github.io/Plandental/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>8</td><td>🎸 Bandas y Artistas</td><td><code>https://solarsystemarg-lab.github.io/Facudls/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>9</td><td>💇‍♀️ Estética & Peluquería</td><td><code>https://solarsystemarg-lab.github.io/PG-esteticaIntegral/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>10</td><td>🏗️ Construcción y Reparaciones</td><td><code>https://solarsystemarg-lab.github.io/Repart/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>11</td><td>🔄 Convertidor Gratis</td><td><code>https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Convertidor-gratis-de-archivos/index.html</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>12</td><td>✨ Quiénes Somos</td><td><code>#quienes-somos</code></td><td>Versión PC, Ajustable.</td><td>✅ Visible móvil</td></tr>
-<tr><td>13</td><td>🎮 Control de Acceso con QR + Panel Administrador + Socio + Juego — Ideal Streamers</td><td><code>https://solarsystemarg-lab.github.io/stonesjodaoficial/admin/index.html</code></td><td>Versión Dispositivo Móvil. Celular, ajustable para PC.</td><td>✅ Visible móvil</td></tr>
-<tr><td>14</td><td>📦 Preparación de Pedidos</td><td><code>https://solarsystemarg-lab.github.io/stonesjodaoficial/adminpedidos/index.html</code></td><td>Versión Dispositivo Móvil, adaptable para PC.</td><td>✅ Visible móvil</td></tr>
-<tr><td>15</td><td>🔥 50% OFF HOY - ¡Quiero mi Cupón!</td><td><code>#cupon</code></td><td>Versión PC, Ajustable. También en celular.</td><td>✅ Visible móvil</td></tr>
-</table></section>
 </main>
+<script>(function(){var splash=document.getElementById('splash');if(!splash)return;try{if(localStorage.getItem('ssa_splash_seen')==='1'){splash.remove();return}}catch(e){}splash.classList.add('flash-on');document.getElementById('btnIngresar').addEventListener('click',function(){splash.classList.add('flash-on');splash.classList.add('saliendo');setTimeout(function(){try{localStorage.setItem('ssa_splash_seen','1')}catch(e){}splash.remove()},650)})})();</script>
 <script>
+const URLS = {"btn1":"https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Demo-comercial/index.html",
+"btn2":"https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/manual-anti-estafas/index.html",
+"btn3":"https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/tucultivo/index.html",
+"btn4":"https://solarsystemarg-lab.github.io/Studiotatoo/index.html",
+"btn5":"https://solarsystemarg-lab.github.io/mercadotienda/index.html",
+"btn6":"https://solarsystemarg-lab.github.io/cotillondemo/index.html",
+"btn7":"https://solarsystemarg-lab.github.io/Plandental/index.html",
+"btn8":"https://solarsystemarg-lab.github.io/Facudls/index.html",
+"btn9":"https://solarsystemarg-lab.github.io/PG-esteticaIntegral/index.html",
+"btn10":"https://solarsystemarg-lab.github.io/Repart/index.html",
+"btn11":"https://solarsystemarg-lab.github.io/SolarSystemArg-Lab-ecommerce/Convertidor-gratis-de-archivos/index.html",
+"btn12":"#quienes-somos",
+"btn13":"https://solarsystemarg-lab.github.io/stonesjodaoficial/admin/index.html",
+"btn14":"https://solarsystemarg-lab.github.io/stonesjodaoficial/adminpedidos/index.html",
+"btn15":"https://solarsystemarg-lab.github.io/TuStock/index.html",
+"btn16":"#cupon"};
 const tip=document.getElementById('tip');let armed=null;
-function nameOf(b){return b.textContent.replace('👆 TOCÁ DE NUEVO PARA ENTRAR','').replace(/^\d+\s*/,'').trim()}
-// SOLO UNO SELECCIONADO: al seleccionar otro botón, el primero se deselecciona / desactiva
+function nameOf(b){return b.textContent.replace('👆 SELECCIONADO — MIRÁ LA LEYENDA','').replace(/^\d+\s*/,'').trim()}
 function deseleccionarAnterior(){if(armed){armed.classList.remove('armed');armed.setAttribute('aria-pressed','false');armed=null}}
-function go(b){const h=b.dataset.href;if(!h)return;if(h.startsWith('#')){const el=document.querySelector(h);if(el)el.scrollIntoView({behavior:'smooth'})}else window.open(h,'_blank','noopener')}
-document.querySelectorAll('button[data-href]').forEach(b=>{
+document.querySelectorAll('.menu .btn').forEach(b=>{
  b.setAttribute('aria-pressed','false');
- b.addEventListener('click',e=>{e.preventDefault();
-  // 2° toque en el mismo botón que late = entrar
-  if(armed===b){deseleccionarAnterior();go(b);return}
-  // 1° toque en OTRO botón = se deselecciona/desactiva el primero y se selecciona este
-  deseleccionarAnterior();
-  armed=b;b.classList.add('armed');b.setAttribute('aria-pressed','true');
-  const n=nameOf(b);
-  tip.innerHTML='👆 <b>Listo — tocá de nuevo '+n+' para entrar.</b><br>'+b.dataset.tip+'<br><span class="ver">'+b.dataset.ver+'</span><br><small>Solicitar usuarios y contraseñas demo a mi WhatsApp — Solicitar consulta.</small><div class="opts">'
-  +'<a class="opt" target="_blank" rel="noopener" href="https://wa.me/5491122927506?text='+encodeURIComponent('Hola SolarSystemArg Lab! Quiero usuarios y contraseñas demo de: '+n+' — Solicitar consulta.')+'">1️⃣ Usuarios y Contraseñas</a>'
-  +'<a class="opt" target="_blank" rel="noopener" href="https://wa.me/5491122927506?text='+encodeURIComponent('Hola SolarSystemArg Lab! Quiero solicitar tipo de servicio para: '+n+' — Solicitar consulta.')+'">2️⃣ Solicitar tipo de servicio</a>'
-  +'<a class="opt" target="_blank" rel="noopener" href="https://wa.me/5491122927506?text='+encodeURIComponent('Hola SolarSystemArg Lab! Quiero un Sistema a medida para mis recursos. Me interesa: '+n+' — Solicitar consulta.')+'">3️⃣ Sistema a medida para tus recursos</a></div>';
+ b.addEventListener('click',function(e){
+  e.preventDefault();
+  if(armed===b){tip.scrollIntoView({behavior:'smooth',block:'center'});return}
+  deseleccionarAnterior();armed=b;b.classList.add('armed');b.setAttribute('aria-pressed','true');
+  var n=nameOf(b);var id=b.dataset.id;var url=URLS[id]||'#';
+  tip.innerHTML='<div class="leyenda-box">👆 <b>'+n+' seleccionado.</b><br>'+b.dataset.tip+'<br><span class="ver">'+b.dataset.ver+'</span></div><button class="probar" id="probarDemo">▶ PROBAR DEMO — Entrar a '+n+'</button><small>Solicitar usuarios y contraseñas demo a mi WhatsApp — Solicitar consulta.</small><div class="opts"><a class="opt" target="_blank" rel="noopener" href="https://wa.me/5491122927506?text='+encodeURIComponent('Hola SolarSystemArg Lab! Quiero usuarios y contraseñas demo de: '+n+' — Solicitar consulta.')+'">1️⃣ Usuarios y Contraseñas</a><a class="opt" target="_blank" rel="noopener" href="https://wa.me/5491122927506?text='+encodeURIComponent('Hola SolarSystemArg Lab! Quiero solicitar tipo de servicio para: '+n+' — Solicitar consulta.')+'">2️⃣ Solicitar tipo de servicio</a><a class="opt" target="_blank" rel="noopener" href="https://wa.me/5491122927506?text='+encodeURIComponent('Hola SolarSystemArg Lab! Quiero un Sistema a medida para mis recursos. Me interesa: '+n+' — Solicitar consulta.')+'">3️⃣ Sistema a medida para tus recursos</a></div>';
+  tip.scrollIntoView({behavior:'smooth',block:'center'});
+  var pb=document.getElementById('probarDemo');
+  if(pb){pb.addEventListener('click',function(ev){ev.stopPropagation();if(url.startsWith('#')){var el=document.querySelector(url);if(el)el.scrollIntoView({behavior:'smooth'})}else{window.open(url,'_blank','noopener')}})}
  });
 });
-</script><script>
-(function(){
-  var splash=document.getElementById('splash');
-  if(!splash) return;
-  // Si ya ingresó antes, no mostrar nunca más: se limpia
-  try{ if(localStorage.getItem('ssa_splash_seen')==='1'){ splash.remove(); return; } }catch(e){}
-  // Flash al aparecer
-  splash.classList.add('flash-on');
-  var btn=document.getElementById('btnIngresar');
-  btn.addEventListener('click',function(){
-    splash.classList.add('flash-on');
-    splash.classList.add('saliendo');
-    setTimeout(function(){
-      try{ localStorage.setItem('ssa_splash_seen','1'); }catch(e){}
-      splash.remove(); // se limpia, no queda nada
-    },650);
-  });
-})();
-</script>
-</body></html>
+</script></body></html>
